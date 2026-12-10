@@ -1,4 +1,5 @@
 
+
 name: Build TERMINATOR
 
 on:
@@ -20,14 +21,30 @@ jobs:
           distribution: microsoft
           java-version: '21'
 
-      - name: Grant Gradle permission
-        run: chmod +x gradlew
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
 
-      - name: Build mod
-        run: ./gradlew build --no-daemon
+      - name: Find project and build
+        shell: bash
+        run: |
+          BUILD_FILE=$(find . -name build.gradle -not -path '*/.gradle/*' | head -n 1)
+
+          if [ -z "$BUILD_FILE" ]; then
+            echo "ERROR: build.gradle not found!"
+            exit 1
+          fi
+
+          PROJECT_DIR=$(dirname "$BUILD_FILE")
+          echo "Building project in $PROJECT_DIR"
+
+          cd "$PROJECT_DIR"
+          gradle build --no-daemon
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: TERMINATOR-JAR
-          path: build/libs/*.jar
+          path: '**/build/libs/*.jar'
+          if-no-files-found: error
