@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "terminator",
+  "version": "${version}",
+  "name": "TERMINATOR",
+  "description": "A configurable persistent hunter challenge for Minecraft Java 1.21.11.",
+  "authors": [
+    "Zee"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.zee.terminator.TerminatorMod"
+    ],
+    "client": [
+      "com.zee.terminator.client.TerminatorClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
